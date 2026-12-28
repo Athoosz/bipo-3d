@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="editorTitle">Bipo, full editor</title>
+    <meta
+      name="description"
+      data-i18n-content="editorDescription"
+      content="Change every part, colour, face and gesture of Bipo, a 3D robot built entirely with code."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bipo, full editor" />
+    <meta
+      property="og:description"
+      content="Change every part, colour, face and gesture of Bipo, a 3D robot built entirely with code."
+    />
+    <meta property="og:url" content="https://athoosz.github.io/bipo-3d/editor/" />
+    <meta property="og:image" content="https://athoosz.github.io/bipo-3d/photos/cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://athoosz.github.io/bipo-3d/editor/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305071a'/%3E%3Cpath d='M11 11v10M21 11v10' stroke='%2322e6ff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./editor.css" />
+  </head>
+  <body>
+    <h1 class="sr-only" data-i18n="editorTitle">Bipo, full editor</h1>
+    <canvas
+      id="view"
+      role="img"
+      data-i18n-label="editorCanvas"
+      aria-label="Robot in 3D. Drag to spin."
+    ></canvas>
+    <section id="panel" data-i18n-label="editorPanel" aria-label="Customize the robot">
+      <div id="tabs" role="tablist"></div>
+      <div class="tab-page" id="tab-parts">
+        <div id="presets"></div>
+        <button class="option" id="shuffle" type="button" data-i18n="randomParts">
+          Random parts
+        </button>
+        <div id="slots"></div>
+      </div>
+      <div class="tab-page" id="tab-colors">
+        <div id="themes"></div>
+        <div id="paint-parts"></div>
+      </div>
+      <div class="tab-page" id="tab-face"><div id="faces"></div></div>
+      <div class="tab-page" id="tab-gestures">
+        <h2 data-i18n="movement">Movement</h2>
+        <div id="gestures" class="row"></div>
+        <label class="check">
+          <input type="checkbox" id="follow" checked /><span data-i18n="followMouse"
+            >Watch the mouse</span
+          >
+        </label>
+        <h2 data-i18n="inHand">In hand</h2>
+        <div id="props" class="row"></div>
+      </div>
+    </section>
+    <div id="toolbar">
+      <a class="option" href="../index.html" data-i18n="backToPage">Back to the page</a>
+      <button class="option" id="front-view" type="button" data-i18n="frontView">Front view</button>
+      <button class="option" id="backdrop" type="button"></button>
+      <button class="option" id="photo" type="button" data-i18n="savePhoto">Save photo</button>
+      <button
+        class="option"
+        id="toggle"
+        type="button"
+        aria-controls="panel"
+        aria-expanded="true"
+      ></button>
+      <button class="option" id="lang" type="button">PT</button>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
