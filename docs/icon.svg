@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="Ícone do Bipo">
+  <rect width="32" height="32" rx="9" fill="#05071a"/>
+  <path d="M11 11v10M21 11v10" stroke="#12f0ff" stroke-width="5" stroke-linecap="round"/>
+</svg>
