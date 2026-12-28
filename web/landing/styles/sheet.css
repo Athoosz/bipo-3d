@@ -1,0 +1,97 @@
+/* Character sheet */
+.solid {
+  position: relative;
+  z-index: 3;
+}
+#sheet {
+  background: #fff;
+  color: var(--night);
+  padding: clamp(96px, 14vh, 160px) 0 0;
+}
+.sheet-intro {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 40px;
+  padding: 0 var(--gutter);
+}
+#sheet dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 44px;
+}
+#sheet dt {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+#sheet dd {
+  color: #3b4262;
+  max-width: 30ch;
+  text-wrap: pretty;
+}
+.views {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(48px, 8vh, 96px);
+  padding: 0 calc(var(--gutter) - 10px);
+  background: repeating-linear-gradient(#e3e7f1 0 1px, #0000 1px calc(100% / 9)) 0 0/100%
+    calc(100% - 52px) no-repeat;
+}
+.views figure {
+  min-width: 0;
+}
+.views img {
+  width: 100%;
+  scale: 1.08;
+}
+.views figcaption,
+.pose figcaption {
+  text-align: center;
+  font-weight: 600;
+  padding: 4px 0 22px;
+}
+.poses {
+  background: #eef0f6;
+  margin-top: clamp(40px, 7vh, 80px);
+  padding: clamp(56px, 9vh, 104px) var(--gutter) clamp(56px, 9vh, 104px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.poses h3 {
+  grid-column: 1/-1;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3vw, 2.9rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 26px;
+}
+.pose {
+  position: relative;
+  border-radius: 28px;
+  transition: background 0.35s;
+}
+.pose img {
+  width: 100%;
+  transition: opacity 0s;
+}
+.pose:hover {
+  background: #fff;
+}
+.live img {
+  opacity: 0;
+}
+.featured {
+  grid-area: 2/1/4/3;
+  background: var(--honey);
+  display: grid;
+  align-content: center;
+}
+.featured:hover {
+  background: var(--honey);
+}
+.featured figcaption {
+  font-size: 1.3rem;
+  font-weight: 800;
+  padding-bottom: 30px;
+}

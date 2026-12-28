@@ -1,0 +1,249 @@
+/* Desktop: the build panel always fits under the menu, its rows shrinking with the window. */
+@media (min-width: 860px) {
+  #build {
+    padding-top: 84px;
+    padding-bottom: 16px;
+  }
+  #panel {
+    max-height: calc(100svh - 100px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d3daea transparent;
+  }
+  #parts li {
+    min-height: clamp(30px, calc((100svh - 535px) / 8), 44px);
+  }
+  #parts button {
+    height: clamp(30px, calc((100svh - 535px) / 8), 44px);
+  }
+}
+@media (max-height: 860px) and (min-width: 860px) {
+  #panel {
+    padding: 18px 24px 8px;
+  }
+  #panel h2 {
+    font-size: 1.7rem;
+  }
+  #panel > p {
+    margin: 4px 0 10px;
+  }
+  #presets {
+    margin-top: 8px;
+  }
+  #palettes {
+    margin: 10px 0 4px;
+  }
+  #custom-colors {
+    margin: 4px 0;
+  }
+  #custom-colors input {
+    height: 26px;
+  }
+  #custom-colors label {
+    font-size: 12px;
+  }
+  #panel .button {
+    min-height: 44px;
+  }
+  #panel .actions {
+    margin-top: 8px;
+  }
+  #panel .link {
+    padding: 8px 0 4px;
+  }
+}
+@media (max-height: 760px) and (min-width: 860px) {
+  #panel > p {
+    display: none;
+  }
+  #panel h2 {
+    margin-bottom: 10px;
+  }
+  /* Only the pictures: the names would push the buttons off the screen. */
+  #presets button {
+    padding: 0;
+  }
+  #presets img {
+    height: 40px;
+    object-fit: contain;
+  }
+  #presets span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 859px) {
+  #topbar {
+    padding: 12px 16px;
+  }
+  #topbar nav a:not(.strong) {
+    display: none;
+  }
+  #topbar .strong {
+    border: 0;
+    background: var(--night);
+    color: #fff;
+    padding: 10px 18px;
+  }
+  #topbar[data-tone="light"] .strong {
+    background: #fff;
+    color: var(--night);
+  }
+  .scene {
+    height: 115svh;
+  }
+  .caption {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 0 20px max(22px, env(safe-area-inset-bottom));
+  }
+  .line {
+    width: auto;
+    min-width: 0;
+    font-size: 1.32rem;
+  }
+  .caption ul {
+    text-align: left;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    font-size: 16px;
+  }
+  #faces {
+    height: 300vh;
+  }
+  .face-panel {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-inline: 20px;
+  }
+  #face-list {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+  #face-list button {
+    border-radius: 11px;
+  }
+  .sheet-intro,
+  .code-intro {
+    grid-template-columns: 1fr;
+  }
+  #sheet dl {
+    gap: 22px 24px;
+  }
+  .views {
+    grid-template-columns: 1fr 1fr;
+    background: none;
+  }
+  .poses {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .featured {
+    grid-area: auto/1/auto/3;
+  }
+  #code {
+    padding-inline: 0;
+  }
+  .code-intro {
+    padding: 0 20px;
+  }
+  .film {
+    border-radius: 0;
+  }
+  #chapters {
+    display: flex;
+    overflow-x: auto;
+    padding: 0 20px 10px;
+    scrollbar-width: none;
+    gap: 8px;
+  }
+  #chapters button {
+    flex: 0 0 104px;
+  }
+  #play {
+    width: 52px;
+    height: 52px;
+    right: 12px;
+    bottom: 12px;
+  }
+  #build {
+    padding: 59svh 0 0;
+    display: block;
+  }
+  #panel {
+    width: 100%;
+    min-width: 0;
+    border-radius: 32px 32px 0 0;
+    padding: 26px 20px 18px;
+  }
+}
+@media (max-width: 480px) {
+  #face-list button {
+    aspect-ratio: 1;
+  }
+  #sheet dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  #sheet dd {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+#lang {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 10px 14px;
+  border-radius: 99px;
+}
+#lang:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+/* Very short desktop windows: everything a notch smaller, so no button is left below the fold. */
+@media (max-height: 620px) and (min-width: 860px) {
+  #panel h2 {
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+  }
+  #name {
+    min-height: 36px;
+  }
+  #palettes {
+    margin: 8px 0 2px;
+  }
+  #palettes button {
+    width: 30px;
+    height: 30px;
+  }
+  #parts li,
+  #parts button {
+    min-height: 28px;
+    height: 28px;
+  }
+  #panel .button {
+    min-height: 36px;
+  }
+  #panel .link {
+    padding: 6px 0 2px;
+  }
+}

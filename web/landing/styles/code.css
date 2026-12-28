@@ -1,0 +1,150 @@
+/* Code */
+#code {
+  background: var(--charcoal);
+  color: #fff;
+  padding: clamp(96px, 14vh, 160px) var(--gutter) clamp(72px, 11vh, 128px);
+}
+.code-intro {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 28px 64px;
+  align-items: end;
+}
+.code-intro h2 {
+  max-width: 10em;
+}
+.code-intro p {
+  color: #b9c3de;
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+.film {
+  position: relative;
+  margin-top: clamp(40px, 7vh, 72px);
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #1a2032;
+}
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .film {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes grow {
+      from {
+        clip-path: inset(16% 24% round 90px);
+      }
+      to {
+        clip-path: inset(0 round 28px);
+      }
+    }
+  }
+}
+#play {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--honey);
+  color: var(--night);
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+#play:hover {
+  background: #fff;
+}
+svg:not(#letters):not(.brand svg) {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#play svg {
+  width: 26px;
+  height: 26px;
+}
+#play .triangle {
+  fill: currentColor;
+}
+#play .bar {
+  stroke-width: 5;
+}
+#play .bar,
+#play.playing .triangle {
+  display: none;
+}
+#play.playing .bar {
+  display: block;
+}
+#play:hover svg {
+  animation: nudge 0.4s var(--ease-out);
+}
+@keyframes nudge {
+  40% {
+    rotate: -10deg;
+    scale: 1.12;
+  }
+}
+#play.playing:hover .bar {
+  animation: hop 0.45s;
+}
+#play.playing:hover .second {
+  animation-delay: 0.08s;
+}
+@keyframes hop {
+  40% {
+    translate: 0 2px;
+  }
+}
+#chapters {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+#chapters button {
+  --done: 0;
+  border: 0;
+  background: none;
+  padding: 14px 0 6px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+  color: #a3aecb;
+  position: relative;
+  transition: color 0.2s;
+  align-self: start;
+}
+#chapters button::before,
+#chapters button::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  border-radius: 9px;
+  background: #2c3550;
+}
+#chapters button::after {
+  background: var(--honey);
+  clip-path: inset(0 calc(100% - 100% * var(--done)) 0 0 round 9px);
+}
+#chapters :is([aria-current], button:hover) {
+  color: #fff;
+}

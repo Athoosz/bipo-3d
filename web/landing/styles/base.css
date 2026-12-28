@@ -1,0 +1,165 @@
+@font-face {
+  font-family: Figtree;
+  src: url(../../public/fonts/figtree.woff2) format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Figtree;
+  src: url(../../public/fonts/figtree-ext.woff2) format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F;
+}
+@property --page {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffc83d;
+}
+@property --ink {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1d1503;
+}
+@property --letter {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff4d1;
+}
+:root {
+  --night: #05071a;
+  --charcoal: #10141f;
+  --cyan: #12f0ff;
+  --honey: #ffc83d;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(20px, 3.4vw, 56px);
+  transition:
+    --ink 0.5s,
+    --letter 0.5s;
+  scroll-behavior: smooth;
+  accent-color: var(--night);
+}
+/* With a mouse, `scrollbar.ts` draws the bar. Touch screens keep their own. */
+@media (pointer: fine) {
+  :root {
+    scrollbar-width: none;
+  }
+}
+#scrollbar {
+  position: fixed;
+  z-index: 30;
+  top: 6px;
+  right: 2px;
+  bottom: 6px;
+  width: 14px;
+  color: var(--ink);
+}
+#scrollbar[data-on="dark"] {
+  color: #fff;
+}
+#scrollbar[data-on="white"] {
+  color: var(--night);
+}
+#scrollbar i {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 8px;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0.4;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    opacity 0.2s,
+    width 0.2s var(--ease-out);
+}
+#scrollbar:hover i {
+  width: 10px;
+  opacity: 0.65;
+}
+#scrollbar i:active {
+  cursor: grabbing;
+}
+@media (pointer: coarse) {
+  #scrollbar {
+    display: none;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    400 17px/1.5 Figtree,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h2 {
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.6vw, 4.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+::selection {
+  background: var(--night);
+  color: var(--cyan);
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 20;
+  background: var(--night);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+}
+.skip:focus {
+  top: 12px;
+}

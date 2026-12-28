@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-i18n="title">Bipo</title>
+    <meta
+      name="description"
+      data-i18n-content="description"
+      content="Bipo is a 3D robot built entirely with code. It swaps its body, face and mood. Meet the models and build your own."
+    />
+    <meta name="theme-color" content="#ffc83d" />
+    <meta name="author" content="Athoosz" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bipo" />
+    <meta
+      property="og:description"
+      content="A 3D robot built entirely with code. Meet the models and build your own."
+    />
+    <meta property="og:url" content="https://athoosz.github.io/bipo-3d/" />
+    <meta property="og:image" content="https://athoosz.github.io/bipo-3d/photos/cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://athoosz.github.io/bipo-3d/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305071a'/%3E%3Cpath d='M11 11v10M21 11v10' stroke='%2312f0ff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./landing/styles/index.css" />
+  </head>
+  <body>
+    <a class="skip" href="#sheet" data-i18n="skip">Skip to the character sheet</a>
+    <div id="backdrop" aria-hidden="true"></div>
+    <svg id="letters" aria-hidden="true"></svg>
+    <canvas
+      id="robot"
+      role="img"
+      data-i18n-label="robotLabel"
+      aria-label="Bipo in 3D, swapping parts as the page scrolls"
+    ></canvas>
+    <img
+      id="fallback"
+      src="photos/three-quarters.webp"
+      data-i18n-alt="fallbackAlt"
+      alt="Bipo, a robot with a yellow helmet, white band, graphite trousers and blue eyes glowing on a dark screen"
+      width="900"
+      height="900"
+    />
+
+    <header id="topbar">
+      <a href="#home" class="brand" data-i18n-label="homeLabel" aria-label="Bipo, back to the top"
+        ><svg viewBox="0 0 34 24" aria-hidden="true">
+          <path d="M9 6v12" />
+          <path d="M25 6v12" /></svg
+      ></a>
+      <nav data-i18n-label="sections" aria-label="Sections">
+        <a href="#models" data-i18n="models">Models</a>
+        <a href="#faces" data-i18n="faces">Faces</a>
+        <a href="#sheet" data-i18n="sheet">Sheet</a>
+        <a href="#code" data-i18n="code">Code</a>
+        <button type="button" id="lang">PT</button>
+        <a href="#build" class="strong" data-i18n="buildMine">Build mine</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="scene spinnable" id="home" data-scene="bipo">
+        <h1 class="sr-only">Bipo</h1>
+        <div class="caption">
+          <p class="line" data-i18n="heroLine">
+            A robot that swaps its body, face and mood. Built entirely with code.
+          </p>
+          <div class="actions">
+            <a class="button" href="#build" data-i18n="buildMine">Build mine</a
+            ><a class="link" href="#code" data-i18n="seeHow">See how it was made</a>
+          </div>
+        </div>
+      </section>
+      <section class="scene spinnable" id="models" data-scene="pirate">
+        <h2 class="sr-only" data-scene-name></h2>
+        <div class="caption">
+          <p class="line" data-i18n="pirateLine">Lost its hands, got two hooks. Loves it.</p>
+          <ul data-scene-parts></ul>
+        </div>
+      </section>
+      <section class="scene spinnable" data-scene="workshop">
+        <h2 class="sr-only" data-scene-name></h2>
+        <div class="caption">
+          <p class="line" data-i18n="workshopLine">
+            Tracks instead of feet and a wrench always in the pincer.
+          </p>
+          <ul data-scene-parts></ul>
+        </div>
+      </section>
+      <section class="scene spinnable" data-scene="explorer">
+        <h2 class="sr-only" data-scene-name></h2>
+        <div class="caption">
+          <p class="line" data-i18n="explorerLine">Just one eye, and it misses nothing.</p>
+          <ul data-scene-parts></ul>
+        </div>
+      </section>
+      <section class="scene spinnable" data-scene="dj">
+        <h2 class="sr-only" data-scene-name></h2>
+        <div class="caption">
+          <p class="line" data-i18n="djLine">
+            Headphones on, wheels down. Only stops when the music does.
+          </p>
+          <ul data-scene-parts></ul>
+        </div>
+      </section>
+      <section class="scene spinnable" data-scene="rocket">
+        <h2 class="sr-only" data-scene-name></h2>
+        <div class="caption">
+          <p class="line" data-i18n="rocketLine">A jetpack on its back and no landing plan.</p>
+          <ul data-scene-parts></ul>
+        </div>
+      </section>
+
+      <section id="faces">
+        <div class="screen">
+          <canvas
+            id="big-face"
+            role="img"
+            data-i18n-label="bigFaceLabel"
+            aria-label="Bipo's face, full size"
+          ></canvas>
+          <div class="face-panel">
+            <h2>
+              <span data-i18n="facesTitle">Sixteen faces on one screen.</span>
+              <span class="face-name" id="face-name" aria-live="off"></span>
+            </h2>
+            <div
+              id="face-list"
+              role="group"
+              data-i18n-label="pickFace"
+              aria-label="Pick a face"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sheet" class="solid" data-tone="dark">
+        <div class="sheet-intro">
+          <h2 data-i18n="sheetTitle">Bipo's character sheet</h2>
+          <dl>
+            <div>
+              <dt data-i18n="moodTerm">Mood</dt>
+              <dd data-i18n="mood">Curious. Its eyes follow whoever passes by.</dd>
+            </div>
+            <div>
+              <dt data-i18n="holdsTerm">Holds</dt>
+              <dd data-i18n="holds">Wrench, magnifier, tablet and coffee.</dd>
+            </div>
+            <div>
+              <dt data-i18n="wearsTerm">Wears</dt>
+              <dd data-i18n="wears">Twelve parts that change colour, one by one.</dd>
+            </div>
+            <div>
+              <dt data-i18n="sleepsTerm">Sleeps</dt>
+              <dd data-i18n="sleeps">Standing up, without complaining.</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="views">
+          <figure>
+            <img
+              src="photos/front.webp"
+              data-i18n-alt="frontAlt"
+              alt="Bipo seen from the front"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="front">Front</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="photos/side.webp"
+              data-i18n-alt="sideAlt"
+              alt="Bipo seen from the side"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="side">Side</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="photos/back.webp"
+              data-i18n-alt="backAlt"
+              alt="Bipo seen from behind"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="back">Back</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="photos/three-quarters.webp"
+              data-i18n-alt="threeQuartersAlt"
+              alt="Bipo seen at three quarters"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="threeQuarters">Three quarters</figcaption>
+          </figure>
+        </div>
+        <div class="poses">
+          <h3 data-i18n="whatItDoes">What it does</h3>
+          <figure class="pose featured" data-gesture="wave">
+            <img
+              src="photos/wave.webp"
+              data-i18n-alt="wavesAlt"
+              alt="Bipo waving, with smiling eyes"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="waves">Waves</figcaption>
+          </figure>
+          <figure class="pose" data-gesture="talk">
+            <img
+              src="photos/talk.webp"
+              data-i18n-alt="talksAlt"
+              alt="Bipo talking with open arms"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="talks">Talks</figcaption>
+          </figure>
+          <figure class="pose" data-gesture="listen">
+            <img
+              src="photos/listen.webp"
+              data-i18n-alt="listensAlt"
+              alt="Bipo leaning in with a hand by its head to listen"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="listens">Listens</figcaption>
+          </figure>
+          <figure class="pose" data-gesture="think">
+            <img
+              src="photos/think.webp"
+              data-i18n-alt="thinksAlt"
+              alt="Bipo thinking, hand on chin"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="thinks">Thinks</figcaption>
+          </figure>
+          <figure class="pose" data-gesture="thumbsUp" data-hands="fingers">
+            <img
+              src="photos/thumbs-up.webp"
+              data-i18n-alt="approvesAlt"
+              alt="Bipo giving a thumbs up"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="approves">Approves</figcaption>
+          </figure>
+          <figure class="pose" data-gesture="idle" data-prop="mug" data-face="love">
+            <img
+              src="photos/coffee.webp"
+              data-i18n-alt="lovesCoffeeAlt"
+              alt="Bipo in love with a mug of coffee"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="lovesCoffee">Loves coffee</figcaption>
+          </figure>
+          <figure class="pose" data-gesture="idle" data-prop="magnifier" data-face="surprised">
+            <img
+              src="photos/magnifier.webp"
+              data-i18n-alt="inspectsAlt"
+              alt="Bipo surprised, holding a magnifier"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="inspects">Investigates</figcaption>
+          </figure>
+          <figure class="pose" data-gesture="idle" data-face="angry">
+            <img
+              src="photos/angry.webp"
+              data-i18n-alt="sulksAlt"
+              alt="Bipo angry"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="sulks">Sulks</figcaption>
+          </figure>
+          <figure class="pose" data-gesture="sleep">
+            <img
+              src="photos/sleep.webp"
+              data-i18n-alt="sleepsPoseAlt"
+              alt="Bipo asleep standing up"
+              width="900"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption data-i18n="sleepsPose">Sleeps</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="code" class="solid" data-tone="light">
+        <div class="code-intro">
+          <h2 data-i18n="codeTitle">Every line of code becomes a part.</h2>
+          <p data-i18n="codeText">
+            No modelling software, no 3D files. The body starts as a list of points and everything
+            else grows around it. In the film, the code is typed on one side and Bipo is born on the
+            other.
+          </p>
+        </div>
+        <div class="film">
+          <video
+            id="film"
+            src="video/bipo-code.mp4"
+            poster="photos/film-poster.jpg"
+            width="1280"
+            height="720"
+            muted
+            loop
+            playsinline
+            preload="none"
+            data-i18n-label="filmLabel"
+            aria-label="The code being typed on the left and the robot being assembled on the right"
+          ></video>
+          <button type="button" id="play">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="triangle" d="M6 3 20 12 6 21Z" />
+              <path class="bar" d="M8 5v14" />
+              <path class="bar second" d="M16 5v14" />
+            </svg>
+          </button>
+        </div>
+        <div id="chapters" role="group" data-i18n-label="buildSteps" aria-label="Build steps"></div>
+      </section>
+
+      <section id="build" class="spinnable">
+        <div id="panel">
+          <h2 data-i18n="buildTitle">Now build yours.</h2>
+          <p>
+            <span data-i18n="combinationsBefore">There are</span> <b id="combinations"></b>
+            <span data-i18n="combinationsAfter">part combinations. Drag to spin.</span>
+          </p>
+          <form id="name-form">
+            <label for="name" data-i18n="nameLabel">Its name</label
+            ><input
+              id="name"
+              maxlength="10"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="done"
+            />
+          </form>
+          <div
+            id="presets"
+            role="group"
+            data-i18n-label="presets"
+            aria-label="Ready-made models"
+          ></div>
+          <div id="palettes" role="group" data-i18n-label="colors" aria-label="Colours"></div>
+          <div id="custom-colors" hidden>
+            <label
+              ><input type="color" name="main" /><span data-i18n="mainColor"
+                >Helmet and details</span
+              ></label
+            >
+            <label><input type="color" name="body" /><span data-i18n="bodyColor">Body</span></label>
+            <label
+              ><input type="color" name="light" /><span data-i18n="eyeColor">Eye light</span></label
+            >
+          </div>
+          <ul id="parts"></ul>
+          <div class="actions">
+            <button type="button" class="button" id="shuffle">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <g class="die">
+                  <rect width="12" height="12" x="2" y="10" rx="2" />
+                  <path d="M6 18h.01M10 14h.01" />
+                </g>
+                <path
+                  d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6M15 6h.01M18 9h.01"
+                /></svg
+              ><span data-i18n="shuffle">Shuffle</span>
+            </button>
+            <button type="button" class="button secondary" id="poster">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path class="drop" d="m7 10 5 5 5-5M12 15V3" /></svg
+              ><span data-i18n="poster">Download poster</span>
+            </button>
+          </div>
+          <a class="link" href="editor/index.html" data-i18n="openEditor">Open the full editor</a>
+        </div>
+      </section>
+    </main>
+    <dialog id="poster-studio" aria-labelledby="poster-title">
+      <div class="poster-layout">
+        <canvas
+          id="poster-preview"
+          role="img"
+          data-i18n-label="posterPreview"
+          aria-label="Poster preview. Drag to turn the robot."
+        ></canvas>
+        <div>
+          <div class="poster-head">
+            <h2 id="poster-title" data-i18n="posterTitle">Set up your poster</h2>
+            <button type="button" id="poster-close" data-i18n-label="close" aria-label="Close">
+              ×
+            </button>
+          </div>
+          <h3 data-i18n="pose">Pose</h3>
+          <div class="choices" id="poster-pose"></div>
+          <h3><label for="poster-turn" data-i18n="turn">Turn</label></h3>
+          <input type="range" id="poster-turn" min="-180" max="180" value="0" />
+          <h3 data-i18n="faceLabel">Face</h3>
+          <div id="poster-face"></div>
+          <h3 data-i18n="inHand">In hand</h3>
+          <div class="choices" id="poster-prop"></div>
+          <h3><label for="poster-word" data-i18n="posterWord">Word behind</label></h3>
+          <input id="poster-word" maxlength="10" autocomplete="off" spellcheck="false" />
+          <h3 data-i18n="posterBackdrop">Backdrop</h3>
+          <div class="choices" id="poster-page">
+            <input
+              type="color"
+              id="poster-color"
+              data-i18n-label="otherColor"
+              aria-label="Another colour"
+            />
+          </div>
+          <button type="button" class="button" id="poster-download" data-i18n="downloadImage">
+            Download image
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <footer class="solid" data-tone="light">
+      <p data-i18n="madeBy">Bipo is a project by Athoosz.</p>
+      <nav data-i18n-label="authorLinks" aria-label="Author links">
+        <a href="https://github.com/Athoosz">GitHub</a
+        ><a href="https://www.behance.net/Athooss">Behance</a>
+      </nav>
+    </footer>
+    <script type="module" src="./landing/main.ts"></script>
+  </body>
+</html>

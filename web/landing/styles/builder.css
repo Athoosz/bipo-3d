@@ -1,0 +1,246 @@
+/* Builder */
+#build {
+  min-height: 100svh;
+  display: grid;
+  justify-items: end;
+  align-items: center;
+  padding: 88px var(--gutter) 32px;
+  touch-action: pan-y;
+}
+#panel {
+  width: min(410px, 32vw);
+  min-width: 330px;
+  background: #fff;
+  color: var(--night);
+  border-radius: 32px;
+  padding: 28px 26px 18px;
+  cursor: default;
+}
+#panel h2 {
+  font-size: 2.1rem;
+}
+#panel > p {
+  margin: 8px 0 16px;
+  color: #3b4262;
+}
+#name-form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #eef0f6;
+  border-radius: 16px;
+  padding-left: 16px;
+}
+#name-form label {
+  font-weight: 600;
+}
+#name {
+  width: 58%;
+  min-height: 50px;
+  border: 0;
+  background: none;
+  text-align: right;
+  padding: 0 16px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  border-radius: 16px;
+  caret-color: #0a8fb5;
+}
+#name:focus-visible {
+  outline: 3px solid var(--night);
+  outline-offset: 0;
+}
+#presets {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+}
+#presets button {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  padding: 0 0 4px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #eef0f6;
+  overflow: hidden;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+#presets button:hover {
+  background: #e4e8f2;
+}
+#presets [aria-pressed="true"] {
+  border-color: var(--night);
+}
+/* The photos have room around the robot, so they are shown a little larger than the button. */
+#presets img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  scale: 1.3;
+}
+#presets span {
+  position: relative;
+}
+#palettes {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0 8px;
+}
+#palettes button {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(var(--a) 52%, var(--b) 52% 76%, var(--c) 76%);
+  box-shadow: 0 0 0 1px #c9cfdf;
+  transition:
+    box-shadow 0.2s,
+    scale 0.2s var(--ease-out);
+}
+#palettes button:hover {
+  scale: 1.08;
+}
+#palettes [aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--night);
+}
+/* The last swatch is the visitor's own: a dashed ring sets it apart. */
+#palettes [data-key="custom"] {
+  outline: 2px dashed #8d97b3;
+  outline-offset: 2px;
+}
+#custom-colors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+#custom-colors[hidden] {
+  display: none;
+}
+#custom-colors label {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+  cursor: pointer;
+}
+#custom-colors input {
+  width: 100%;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid #c9cfdf;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+#parts li {
+  display: grid;
+  grid-template-columns: 1fr 44px 8.6em 44px;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid #e3e7f1;
+}
+#parts li:first-child {
+  border: 0;
+}
+#parts output {
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+#parts span {
+  color: #3b4262;
+}
+#parts button {
+  height: 44px;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+#parts button:hover {
+  background: #eef0f6;
+}
+#parts svg {
+  transition: translate 0.25s var(--ease-out);
+}
+#parts .prev:hover svg {
+  translate: -3px;
+}
+#parts .next:hover svg {
+  translate: 3px;
+}
+#panel .actions {
+  gap: 10px;
+  margin-top: 14px;
+}
+#panel .button {
+  flex: 1;
+  justify-content: center;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.secondary {
+  background: #e4e8f2;
+  color: var(--night);
+}
+.secondary:hover {
+  background: #d3daea;
+  color: var(--night);
+}
+#panel .link {
+  font-size: 16px;
+  padding: 12px 0 6px;
+}
+#shuffle:hover .die {
+  animation: roll 0.6s var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes roll {
+  to {
+    rotate: -360deg;
+  }
+}
+#poster:hover .drop {
+  animation: drop 0.5s;
+}
+@keyframes drop {
+  50% {
+    translate: 0 3px;
+  }
+}
+footer {
+  background: var(--night);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding: 30px var(--gutter);
+  font-weight: 600;
+}
+footer nav {
+  display: flex;
+  gap: 24px;
+}
+footer a {
+  color: inherit;
+  text-underline-offset: 0.28em;
+}
+footer a:hover {
+  color: var(--cyan);
+}
