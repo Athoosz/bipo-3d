@@ -1,7 +1,7 @@
 /** Entry point of the landing page: wires the parts together and runs the frame loop. */
 import { assemble, Build } from "../../robot/assemble";
 import { clamp, smoothstep } from "../../robot/geometry/shapes3d";
-import { $, $$, calm, ease } from "../shared/dom";
+import { $, $$, calm, ease, isTouch } from "../shared/dom";
 import { name, onLanguage, setUpLanguage, t } from "../shared/i18n";
 import { changedParts, SCENES } from "./data/scenes";
 import { stageArea } from "./layout";
@@ -141,9 +141,17 @@ function start3d(): void {
   view.pixelsPerUnit = area.pixelsPerUnit;
   if (!calm && scroll.place === "models") switcher.playEntrance();
 
+  // A phone resizes on every move of its address bar: redraw once it settles.
+  let resizing = 0;
   addEventListener("resize", () => {
-    resize();
-    trackScroll(switcher, word);
+    clearTimeout(resizing);
+    resizing = setTimeout(
+      () => {
+        resize();
+        trackScroll(switcher, word);
+      },
+      isTouch ? 200 : 0,
+    );
   });
   requestAnimationFrame((now) => {
     last = now;

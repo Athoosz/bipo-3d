@@ -1,7 +1,7 @@
 import { ORIGINAL_COLORS } from "../../../robot/appearance/colors";
 import { FACES, paintFace } from "../../../robot/appearance/faces";
 import { clamp } from "../../../robot/geometry/shapes3d";
-import { $, $$, calm, createButton, ease } from "../../shared/dom";
+import { $, $$, calm, createButton, ease, isTouch } from "../../shared/dom";
 import { name, onLanguage } from "../../shared/i18n";
 import { hasPointer, pointer } from "../state";
 
@@ -9,7 +9,8 @@ import { hasPointer, pointer } from "../state";
 const SCREEN = "#05071a";
 const big = $<HTMLCanvasElement>("#big-face");
 const pen = big.getContext("2d")!;
-big.width = big.height = 900;
+const BIG = isTouch ? 540 : 900;
+big.width = big.height = BIG;
 
 const faces = Object.entries(FACES);
 const gaze = { x: 0, y: 0, voice: 0 };
@@ -91,5 +92,5 @@ export function updateFaceWall(dt: number): void {
   gaze.y += (lookY - gaze.y) * ease(dt, 9);
   gaze.voice = clamp(0.15 + 0.85 * Math.abs(Math.sin(clock * 9.1) * Math.sin(clock * 3.7 + 1)));
   const color = face.color ?? ORIGINAL_COLORS.light;
-  paintFace(pen, 900, face, clock, gaze, Math.max(closed, blink), color, 1, SCREEN);
+  paintFace(pen, BIG, face, clock, gaze, Math.max(closed, blink), color, 1, SCREEN);
 }

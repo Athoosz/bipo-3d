@@ -2,8 +2,6 @@ import { CanvasTexture, Color, MeshPhysicalMaterial, SRGBColorSpace } from "thre
 import { clamp } from "../geometry/shapes3d";
 import { FACES, Gaze, paintFace } from "./faces";
 
-const SIZE = 1024;
-
 export type FaceFrame = {
   /** Where the eyes look, -1 to 1. */
   aim: { x: number; y: number };
@@ -30,9 +28,13 @@ export class FaceScreen {
   private readonly color = new Color();
   private readonly targetColor = new Color();
 
-  constructor(lightColor: string) {
+  /** `size` is the width of the screen texture in pixels. It is repainted every frame. */
+  constructor(
+    lightColor: string,
+    private readonly size = 1024,
+  ) {
     const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = SIZE;
+    canvas.width = canvas.height = size;
     this.pen = canvas.getContext("2d")!;
     this.texture = new CanvasTexture(canvas);
     this.texture.colorSpace = SRGBColorSpace;
@@ -100,7 +102,7 @@ export class FaceScreen {
     const closed = Math.max(lids, 1 - this.power);
     paintFace(
       this.pen,
-      SIZE,
+      this.size,
       face,
       this.faceTime,
       this.gaze,

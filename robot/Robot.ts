@@ -36,7 +36,7 @@ export class Robot {
 
   private time = 0;
   private gestureTime = 0;
-  private readonly faceScreen = new FaceScreen(ORIGINAL_COLORS.light);
+  private readonly faceScreen: FaceScreen;
   private readonly holograms = new Holograms();
   private readonly antennas = new AntennaSprings();
   private readonly pose: Pose = GESTURES.idle.pose(0);
@@ -49,7 +49,9 @@ export class Robot {
   private travel = 0;
   private propScale = 0;
 
-  constructor() {
+  /** A smaller `screenSize` makes the face cheaper to draw on phones. */
+  constructor(screenSize = 1024) {
+    this.faceScreen = new FaceScreen(ORIGINAL_COLORS.light, screenSize);
     this.materials = createMaterials(this.faceScreen.texture);
     this.wear({});
     this.paint({});

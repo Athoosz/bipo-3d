@@ -15,6 +15,10 @@ type LiveLetter = {
 const svg = $<SVGSVGElement>("#letters");
 const SVG_NS = "http://www.w3.org/2000/svg";
 
+const set = (element: Element, name: string, value: string): void => {
+  if (element.getAttribute(name) !== value) element.setAttribute(name, value);
+};
+
 /** The giant word behind the robot. Its letters open and shut like eyes. */
 export class GiantWord {
   text = "";
@@ -63,9 +67,10 @@ export class GiantWord {
       const speed = live.letter === "I" && blink < 1 ? 40 : 22;
       live.height += (wanted - live.height) * (calm ? 1 : ease(dt, speed));
       const height = Math.max(stroke, live.height);
-      live.path.setAttribute("d", glyphPath(live.letter, live.width, height, stroke));
       const y = (area.middle - height / 2).toFixed(1);
-      live.path.setAttribute("transform", `translate(${live.x.toFixed(1)} ${y})`);
+      // Touching the drawing only when it changes spares a repaint of the whole page.
+      set(live.path, "d", glyphPath(live.letter, live.width, height, stroke));
+      set(live.path, "transform", `translate(${live.x.toFixed(1)} ${y})`);
     });
   }
 }

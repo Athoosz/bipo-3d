@@ -1,6 +1,6 @@
 import { Robot } from "../../robot/Robot";
 import { smoothstep } from "../../robot/geometry/shapes3d";
-import { $, isNarrow, mix } from "../shared/dom";
+import { $, isNarrow, isTouch, mix } from "../shared/dom";
 import { createOverlayStudio } from "../shared/overlayStudio";
 import { scroll, view } from "./state";
 
@@ -11,7 +11,10 @@ type Stage = ReturnType<typeof createOverlayStudio> & { robot: Robot };
 
 function createStage(): Stage | null {
   try {
-    return { ...createOverlayStudio(canvas), robot: new Robot() };
+    const overlay = createOverlayStudio(canvas);
+    // The soft shadow is most of the work of a frame. Phones keep only the contact shadow.
+    if (isTouch) overlay.studio.renderer.shadowMap.enabled = false;
+    return { ...overlay, robot: new Robot(isTouch ? 512 : 1024) };
   } catch (error) {
     // No WebGL: the page shows a photo instead.
     document.documentElement.classList.add("no-3d");
@@ -51,6 +54,10 @@ export function frameRobot(): void {
 }
 
 export function resizeStage(): void {
-  studio.resize(innerWidth, innerHeight, Math.min(devicePixelRatio, isNarrow() ? 1.6 : 1.75));
+  studio.resize(
+    innerWidth,
+    innerHeight,
+    Math.min(devicePixelRatio, isTouch || isNarrow() ? 1.5 : 1.75),
+  );
   $<SVGSVGElement>("#letters").setAttribute("viewBox", `0 0 ${innerWidth} ${innerHeight}`);
 }

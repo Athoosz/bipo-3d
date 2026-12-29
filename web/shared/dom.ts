@@ -10,6 +10,9 @@ export const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export const isNarrow = (): boolean => innerWidth < 860;
 
+/** True on phones and tablets, where the page draws less to stay smooth. */
+export const isTouch = matchMedia("(pointer: coarse)").matches;
+
 export const mix = (from: number, to: number, amount: number): number =>
   from + (to - from) * amount;
 
