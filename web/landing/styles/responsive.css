@@ -92,8 +92,9 @@
     background: #fff;
     color: var(--night);
   }
-  .scene {
-    height: 115svh;
+  .scene,
+  #home {
+    height: 100svh;
   }
   .caption {
     flex-direction: column;
@@ -115,7 +116,7 @@
     font-size: 16px;
   }
   #faces {
-    height: 300vh;
+    height: 220vh;
   }
   .face-panel {
     grid-template-columns: 1fr;
@@ -137,15 +138,41 @@
     gap: 22px 24px;
   }
   .views {
-    grid-template-columns: 1fr 1fr;
     background: none;
   }
+  /* The character sheet in small pictures, so the page is not an endless column. */
+  #sheet {
+    padding-top: 84px;
+  }
+  .views {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 28px;
+    padding: 0 6px;
+  }
+  .views figcaption,
+  .pose figcaption {
+    font-size: 13px;
+    line-height: 1.2;
+    padding: 2px 0 12px;
+  }
   .poses {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 20px;
+    padding: 32px 12px;
+  }
+  .poses h3 {
+    margin-bottom: 10px;
+  }
+  .pose {
+    border-radius: 18px;
   }
   .featured {
-    grid-area: auto/1/auto/3;
+    grid-area: auto;
+  }
+  .featured figcaption {
+    font-size: 13px;
+    padding-bottom: 12px;
   }
   #code {
     padding-inline: 0;
@@ -172,15 +199,35 @@
     right: 12px;
     bottom: 12px;
   }
+  /* One screen: the robot on top, always in sight, and the parts scrolling below it. */
   #build {
-    padding: 59svh 0 0;
-    display: block;
+    height: 100svh;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
   }
   #panel {
     width: 100%;
     min-width: 0;
-    border-radius: 32px 32px 0 0;
-    padding: 26px 20px 18px;
+    max-height: 52svh;
+    overflow-y: auto;
+    border-radius: 28px 28px 0 0;
+    padding: 16px 20px 0;
+  }
+  #panel h2 {
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+  }
+  #panel > p {
+    display: none;
+  }
+  #panel .actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: 4px;
+    padding: 10px 0;
+    background: #fff;
   }
 }
 @media (max-width: 480px) {

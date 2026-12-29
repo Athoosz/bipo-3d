@@ -18,15 +18,15 @@ export function stageArea(): Area {
   const h = innerHeight;
   const building = scroll.place === "build";
   if (isNarrow()) {
-    const top = building ? 0.3 : 0.265;
+    // While building, the panel takes the lower half: everything moves up.
     return {
       x: 18,
       width: w - 36,
-      middle: h * top - (building ? h * 0.05 : 0),
-      height: h * (building ? 0.26 : 0.29),
+      middle: h * (building ? 0.24 : 0.265),
+      height: h * (building ? 0.22 : 0.29),
       robotGap: 0,
-      pixelsPerUnit: Math.min((h * (building ? 0.36 : 0.42)) / 7.9, (w * 0.76) / 6.4),
-      feet: h * (building ? 0.555 : 0.745),
+      pixelsPerUnit: Math.min((h * (building ? 0.29 : 0.42)) / 7.9, (w * 0.76) / 6.4),
+      feet: h * (building ? 0.45 : 0.745),
     };
   }
   const gutter = clamp(w * 0.034, 20, 56);
