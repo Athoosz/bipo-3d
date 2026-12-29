@@ -199,7 +199,7 @@
     right: 12px;
     bottom: 12px;
   }
-  /* One screen: the robot on top, always in sight, and the parts scrolling below it. */
+  /* One screen: the robot on top, always in sight, and a short panel below it. */
   #build {
     height: 100svh;
     padding: 0;
@@ -210,24 +210,111 @@
   #panel {
     width: 100%;
     min-width: 0;
-    max-height: 52svh;
+    height: 342px;
+    max-height: 62svh;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
     border-radius: 28px 28px 0 0;
-    padding: 16px 20px 0;
+    padding: 12px 16px max(8px, env(safe-area-inset-bottom));
   }
   #panel h2 {
-    font-size: 1.35rem;
-    margin-bottom: 10px;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   #panel > p {
     display: none;
   }
-  #panel .actions {
-    position: sticky;
-    bottom: 0;
-    margin-top: 4px;
-    padding: 10px 0;
+  #tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 12px;
+    border-radius: 99px;
+    background: #eef0f6;
+  }
+  #tabs button {
+    min-height: 40px;
+    border: 0;
+    border-radius: 99px;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+  }
+  #tabs [aria-pressed="true"] {
+    background: var(--night);
+    color: #fff;
+  }
+  #panel:not([data-tab="models"]) :is(#name-form, #presets),
+  #panel:not([data-tab="colors"]) :is(#palettes, #custom-colors),
+  #panel:not([data-tab="parts"]) :is(#part-chips, #parts) {
+    display: none;
+  }
+  #presets {
+    margin-top: 10px;
+  }
+  #palettes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    gap: 12px;
+    margin: 4px 0 10px;
+  }
+  #palettes button {
+    width: 52px;
+    height: 52px;
+  }
+  #part-chips {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  #part-chips button {
+    min-height: 40px;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: #eef0f6;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  #part-chips [aria-pressed="true"] {
+    border-color: var(--night);
     background: #fff;
+  }
+  #parts li {
+    display: none;
+  }
+  #parts li.current {
+    display: grid;
+    grid-template-columns: 64px 1fr 64px;
+    min-height: 60px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 16px;
+    background: #eef0f6;
+  }
+  #parts li span {
+    display: none;
+  }
+  #parts button {
+    height: 60px;
+  }
+  #parts output {
+    font-size: 18px;
+  }
+  #panel .actions {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+  #panel .link {
+    font-size: 14px;
+    padding: 8px 0 0;
   }
 }
 @media (max-width: 480px) {

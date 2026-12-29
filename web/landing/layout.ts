@@ -17,16 +17,28 @@ export function stageArea(): Area {
   const w = innerWidth;
   const h = innerHeight;
   const building = scroll.place === "build";
-  if (isNarrow()) {
-    // While building, the panel takes the lower half: everything moves up.
+  if (isNarrow() && building) {
+    // The panel is a fixed height at the bottom: the robot takes all the room above it.
+    const feet = h - Math.min(360, h * 0.62);
     return {
       x: 18,
       width: w - 36,
-      middle: h * (building ? 0.24 : 0.265),
-      height: h * (building ? 0.22 : 0.29),
+      middle: feet * 0.55,
+      height: feet * 0.5,
       robotGap: 0,
-      pixelsPerUnit: Math.min((h * (building ? 0.29 : 0.42)) / 7.9, (w * 0.76) / 6.4),
-      feet: h * (building ? 0.45 : 0.745),
+      pixelsPerUnit: Math.min((feet - 96) / 8, (w * 0.76) / 6.4),
+      feet,
+    };
+  }
+  if (isNarrow()) {
+    return {
+      x: 18,
+      width: w - 36,
+      middle: h * 0.265,
+      height: h * 0.29,
+      robotGap: 0,
+      pixelsPerUnit: Math.min((h * 0.42) / 7.9, (w * 0.76) / 6.4),
+      feet: h * 0.745,
     };
   }
   const gutter = clamp(w * 0.034, 20, 56);

@@ -90,8 +90,36 @@ function addChooser(
   item.dataset.slot = slot;
   item.innerHTML = `<span></span><button type="button" class="prev">${arrow("m15 18-6-6 6-6")}</button><output></output><button type="button" class="next">${arrow("m9 18 6-6-6-6")}</button>`;
   $("#parts").append(item);
+  addChip(slot);
   item.querySelector<HTMLElement>(".prev")!.onclick = turn(-1);
   item.querySelector<HTMLElement>(".next")!.onclick = turn(1);
+}
+
+/** On phones one part is shown at a time, picked by its chip. */
+function addChip(slot: string): void {
+  const chip = createButton();
+  chip.dataset.slot = slot;
+  chip.onclick = () => showPart(slot);
+  $("#part-chips").append(chip);
+}
+
+function showPart(slot: string): void {
+  for (const item of $$("#parts li")) item.classList.toggle("current", item.dataset.slot === slot);
+  for (const chip of $$("#part-chips button")) {
+    chip.setAttribute("aria-pressed", String(chip.dataset.slot === slot));
+  }
+}
+
+function setUpTabs(): void {
+  const panel = $("#panel");
+  for (const tab of $$("#tabs button")) {
+    tab.onclick = () => {
+      panel.dataset.tab = tab.dataset.tab;
+      for (const other of $$("#tabs button")) {
+        other.setAttribute("aria-pressed", String(other === tab));
+      }
+    };
+  }
 }
 
 const arrow = (path: string): string =>
@@ -188,6 +216,9 @@ export function setUpBuilder(switcher: SceneSwitcher): void {
     },
   );
 
+  setUpTabs();
+  showPart(SLOTS[0][0]);
+
   field.value = mine.name;
   field.oninput = () => {
     const typed = cleanName(field.value).slice(0, 10);
@@ -230,6 +261,7 @@ export function setUpBuilder(switcher: SceneSwitcher): void {
     for (const [slot, label] of [...SLOTS, ["face", "Face"] as const]) {
       const item = $(`#parts [data-slot=${slot}]`);
       item.querySelector("span")!.textContent = name(label);
+      $(`#part-chips [data-slot=${slot}]`).textContent = name(label);
       item
         .querySelector(".prev")!
         .setAttribute("aria-label", `${name(label)}: ${t("previousPart")}`);

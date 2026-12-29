@@ -1,4 +1,4 @@
-import { $, calm } from "../shared/dom";
+import { $, calm, isTouch } from "../shared/dom";
 import type { Palette } from "./data/palettes";
 import { tint } from "./stage";
 import { view } from "./state";
@@ -28,8 +28,9 @@ export function paintPage(palette: Palette, instant = false): void {
   };
   if (instant) {
     removeOld();
-  } else if (calm) {
-    layer.animate({ opacity: [0, 1] }, { duration: 300 }).onfinish = removeOld;
+  } else if (calm || isTouch) {
+    // Phones fade: a growing circle repaints the whole screen on every frame.
+    layer.animate({ opacity: [0, 1] }, { duration: calm ? 300 : 600 }).onfinish = removeOld;
   } else {
     const origin = `${view.x}px ${view.feet - 3.6 * view.pixelsPerUnit}px`;
     const full = Math.hypot(innerWidth, innerHeight);

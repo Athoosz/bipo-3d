@@ -347,12 +347,24 @@
       </section>
 
       <section id="build" class="spinnable">
-        <div id="panel">
+        <div id="panel" data-tab="models">
           <h2 data-i18n="buildTitle">Now build yours.</h2>
           <p>
             <span data-i18n="combinationsBefore">There are</span> <b id="combinations"></b>
             <span data-i18n="combinationsAfter">part combinations. Drag to spin.</span>
           </p>
+          <!-- Phones show one group at a time, so the robot keeps most of the screen. -->
+          <div id="tabs" role="group">
+            <button type="button" data-tab="models" aria-pressed="true" data-i18n="tabModels">
+              Models
+            </button>
+            <button type="button" data-tab="colors" aria-pressed="false" data-i18n="tabColors">
+              Colours
+            </button>
+            <button type="button" data-tab="parts" aria-pressed="false" data-i18n="tabParts">
+              Parts
+            </button>
+          </div>
           <form id="name-form">
             <label for="name" data-i18n="nameLabel">Its name</label
             ><input
@@ -381,6 +393,7 @@
               ><input type="color" name="light" /><span data-i18n="eyeColor">Eye light</span></label
             >
           </div>
+          <div id="part-chips" role="group" data-i18n-label="tabParts" aria-label="Parts"></div>
           <ul id="parts"></ul>
           <div class="actions">
             <button type="button" class="button" id="shuffle">

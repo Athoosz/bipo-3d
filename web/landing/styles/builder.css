@@ -89,6 +89,11 @@
 #presets span {
   position: relative;
 }
+/* Only phones use the tabs and the chips. */
+#tabs,
+#part-chips {
+  display: none;
+}
 #palettes {
   display: flex;
   justify-content: space-between;

@@ -1,5 +1,5 @@
 /** Entry point of the landing page: wires the parts together and runs the frame loop. */
-import { assemble, Build } from "../../robot/assemble";
+import { Build } from "../../robot/assemble";
 import { clamp, smoothstep } from "../../robot/geometry/shapes3d";
 import { $, $$, calm, ease, isTouch } from "../shared/dom";
 import { name, onLanguage, setUpLanguage, t } from "../shared/i18n";
@@ -101,14 +101,18 @@ function lookAtPointer(): void {
   robot.aim.y = follow ? clamp((pointer.y - eyeY) / (innerHeight * 0.45), -1, 1) : 0;
 }
 
-/** Cuts the other shells ahead of time, one by one, so swapping does not stutter. */
+/** Builds the other models ahead of time, one by one, so swapping does not stutter. */
 function warmUp(): void {
   const pending: Build[] = Object.values(SCENES).map((scene) => scene.build);
   const whenIdle = window.requestIdleCallback ?? ((task: () => void) => setTimeout(task, 120));
   const next = () => {
-    const build = pending.shift();
+    const build = pending[0];
     if (!build) return;
-    assemble(robot.materials, build).dispose();
+    // Never in the middle of a swap, and never over the poses on the character sheet.
+    if (switcher.idle && !isPoseLive()) {
+      robot.prepare(build, () => studio.render());
+      pending.shift();
+    }
     setTimeout(() => whenIdle(next), 90);
   };
   setTimeout(() => whenIdle(next), 1400);

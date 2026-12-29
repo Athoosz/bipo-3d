@@ -14,6 +14,8 @@ import type { Materials, PaintablePart } from "./types";
 const CHEERFUL_FACES = ["happy", "love", "surprised", "wink"];
 /** Gestures that need the right hand, so a held prop does not move the arm. */
 const HANDS_BUSY = ["wave", "think", "thumbsUp"];
+/** Models kept ready, so going back to one does not freeze the page to build it again. */
+const KEPT = 12;
 
 /**
  * The living robot: colours, face, gesture, prop in hand, gaze and voice.
@@ -38,6 +40,7 @@ export class Robot {
   private gestureTime = 0;
   private readonly faceScreen: FaceScreen;
   private readonly holograms = new Holograms();
+  private readonly models = new Map<string, Assembly>();
   private readonly antennas = new AntennaSprings();
   private readonly pose: Pose = GESTURES.idle.pose(0);
   private readonly turn = { x: 0, y: 0 };
@@ -75,19 +78,51 @@ export class Robot {
   wear(changes: Partial<Build>): void {
     Object.assign(this.build, changes);
     const old = this.assembly as Assembly | undefined;
-    const assembly = (this.assembly = assemble(this.materials, this.build));
-    if (old) {
+    const assembly = (this.assembly = this.model(this.build));
+    if (old && old !== assembly) {
       this.group.remove(old.root);
       assembly.root.position.copy(old.root.position);
       if (this.build.legs !== "hover") assembly.root.position.y = 0;
-      old.dispose();
     }
+    // A model used before may have been put away in the middle of a swap, with shrunken limbs.
+    for (const limb of [assembly.armLeft, assembly.armRight]) limb.scale.setScalar(1);
+    for (const limb of [assembly.antennaLeft, assembly.antennaRight]) limb.scale.setScalar(1);
     this.group.add(assembly.root);
     assembly.armLeft.rotation.order = assembly.armRight.rotation.order = "XZY";
     this.holograms.attach(assembly);
     for (const prop of Object.values(this.props)) assembly.handRight.add(prop);
     if (this.gesture === "thumbsUp" && this.build.hands !== "fingers") this.playGesture("idle");
     this.update(0);
+  }
+
+  /**
+   * Builds a model ahead of time. `draw` renders the scene once with it in place, which also
+   * sends its shapes to the graphics card, and once more to put things back.
+   */
+  prepare(build: Build, draw: () => void): void {
+    const model = this.model(build);
+    if (model === this.assembly) return;
+    this.assembly.root.visible = false;
+    this.group.add(model.root);
+    draw();
+    this.group.remove(model.root);
+    this.assembly.root.visible = true;
+    draw();
+  }
+
+  private model(build: Build): Assembly {
+    const key = Object.entries(build).sort().join();
+    const model = this.models.get(key) ?? assemble(this.materials, build);
+    // The most recently used goes to the end; the oldest one is let go.
+    this.models.delete(key);
+    this.models.set(key, model);
+    for (const [oldest, spare] of this.models) {
+      if (this.models.size <= KEPT) break;
+      if (spare === this.assembly || spare === model) continue;
+      spare.dispose();
+      this.models.delete(oldest);
+    }
+    return model;
   }
 
   paint(changes: Partial<Colors>): void {

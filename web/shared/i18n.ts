@@ -229,6 +229,7 @@ const PAGE: Record<string, string> = {
   filmLabel: "O código sendo escrito à esquerda e o robô sendo montado à direita",
   buildSteps: "Etapas da construção",
   buildTitle: "Agora monte o seu.",
+  tabModels: "Modelos",
   combinationsBefore: "São",
   combinationsAfter: "combinações de peças. Arraste para girar.",
   nameLabel: "Nome dele",
