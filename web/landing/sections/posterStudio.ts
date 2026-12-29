@@ -11,11 +11,50 @@ import { mixColors, pageColors, PALETTES } from "../data/palettes";
 import { cleanName, glyphPath, layoutWord } from "../word/glyphs";
 import { mine } from "./builder";
 
-/** Size of the downloaded image; the preview is half of it. */
-const WIDTH = 1600;
-const HEIGHT = 2000;
+/**
+ * The shapes of the downloaded image, in pixels; the preview is half of it. `unit` is how big the
+ * robot is drawn, `feet` where it stands and `letters` the box of the word. `gap` opens room for
+ * the robot in the middle of the word, so no letter hides behind it.
+ */
+const FORMATS = {
+  vertical: {
+    width: 1600,
+    height: 2000,
+    unit: 180,
+    feet: 1850,
+    letters: { top: 120, height: 1080, layout: 760 },
+    gap: 0,
+  },
+  top: {
+    width: 1600,
+    height: 2000,
+    unit: 158,
+    feet: 1885,
+    letters: { top: 130, height: 500, layout: 760 },
+    gap: 0,
+  },
+  wide: {
+    width: 2400,
+    height: 1350,
+    unit: 134,
+    feet: 1235,
+    letters: { top: 200, height: 950, layout: 1350 },
+    gap: 860,
+  },
+};
+type Format = keyof typeof FORMATS;
+/** How many scene units fit in the height of the picture with no zoom. */
+const VIEW = 2 * 34 * Math.tan((8.5 * Math.PI) / 180);
 
-const poster = { pose: "wave", face: "happy", prop: "", word: "", page: "#ffc83d", turn: 0 };
+const poster = {
+  format: "vertical" as Format,
+  pose: "wave",
+  face: "happy",
+  prop: "",
+  word: "",
+  page: "#ffc83d",
+  turn: 0,
+};
 
 /** Labels that change with the language. */
 const labels: (() => void)[] = [];
@@ -53,10 +92,13 @@ function strikePose(): void {
 function draw(output: HTMLCanvasElement, width: number): void {
   const { render, robot } = actor();
   const { studio, tint } = render;
-  const scale = width / WIDTH;
-  const height = HEIGHT * scale;
+  const format = FORMATS[poster.format];
+  const scale = width / format.width;
+  const height = format.height * scale;
   const { page, letter } = pageColors(poster.page);
-  const letters = layoutWord(poster.word || mine.name, WIDTH - 180, 760, 0);
+  const { top, height: tall, layout } = format.letters;
+  const word = poster.word || mine.name;
+  const letters = layoutWord(word, format.width - 180, layout, format.gap);
   const g = output.getContext("2d")!;
 
   output.width = width;
@@ -70,8 +112,8 @@ function draw(output: HTMLCanvasElement, width: number): void {
   g.lineCap = g.lineJoin = "round";
   for (const slot of letters.letters) {
     g.save();
-    g.translate(90 + slot.x, 120);
-    g.stroke(new Path2D(glyphPath(slot.letter, slot.w, 1080, letters.s)));
+    g.translate(90 + slot.x, top);
+    g.stroke(new Path2D(glyphPath(slot.letter, slot.w, tall, letters.s)));
     g.restore();
   }
   g.restore();
@@ -80,15 +122,39 @@ function draw(output: HTMLCanvasElement, width: number): void {
   tint(page);
   robot.group.rotation.y = (poster.turn * Math.PI) / 180;
   studio.resize(width, height, 1);
-  camera.zoom = Math.min(0.92, (0.92 * 7) / robot.height) * 1.02;
-  camera.position.set(0, 5.0, 34);
-  camera.lookAt(0, 4.7, 0);
+  const unit = format.unit * Math.min(1, 7 / robot.height);
+  const middle = (format.feet - format.height / 2) / unit;
+  camera.zoom = (unit * VIEW) / format.height;
+  camera.position.set(0, middle + 0.3, 34);
+  camera.lookAt(0, middle, 0);
   camera.updateProjectionMatrix();
   studio.render();
   g.drawImage(studio.renderer.domElement, 0, 0);
 }
 
-const preview = () => draw($<HTMLCanvasElement>("#poster-preview"), WIDTH / 2);
+function preview(): void {
+  const canvas = $<HTMLCanvasElement>("#poster-preview");
+  const { width, height } = FORMATS[poster.format];
+  canvas.style.aspectRatio = `${width} / ${height}`;
+  draw(canvas, width / 2);
+}
+
+function setUpFormats(): void {
+  const buttons = $$("#poster-format button");
+  for (const button of buttons) {
+    button.onclick = () => {
+      poster.format = button.dataset.key as Format;
+      markFormat();
+      preview();
+    };
+  }
+}
+
+function markFormat(): void {
+  for (const button of $$("#poster-format button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.key === poster.format));
+  }
+}
 
 type Choice = "pose" | "face" | "prop" | "page";
 
@@ -195,6 +261,7 @@ export function setUpPosterStudio(): void {
   addBackdrop("#05071a", "Night");
   addBackdrop(mixColors("#ffffff", "#000000", 0.04), "White");
   setUpTurning();
+  setUpFormats();
 
   color.oninput = () => select("page", color.value);
   word.oninput = () => {
@@ -219,13 +286,16 @@ export function setUpPosterStudio(): void {
     $<HTMLInputElement>("#poster-turn").value = "0";
     dialog.showModal();
     markChoices();
+    markFormat();
     strikePose();
     preview();
   };
   $("#poster-close").onclick = () => dialog.close();
   $("#poster-download").onclick = () => {
     const output = document.createElement("canvas");
-    draw(output, WIDTH);
-    download(output.toDataURL("image/png"), `${(poster.word || mine.name).toLowerCase()}.png`);
+    draw(output, FORMATS[poster.format].width);
+    const suffix = { vertical: "", top: "-nome-em-cima", wide: "-horizontal" }[poster.format];
+    const file = `${(poster.word || mine.name).toLowerCase()}${suffix}.png`;
+    download(output.toDataURL("image/png"), file);
   };
 }
